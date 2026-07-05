@@ -288,53 +288,104 @@ export default function GameHub() {
       {/* 2. MAIN LAYOUT GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         
-        {/* LEFT COLUMN: MISSION CARD GRID */}
+        {/* LEFT COLUMN: FANTASY CATEGORIES EXPLORER */}
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h2 className="text-xl font-black font-display text-slate-800 flex items-center gap-2">
               <Star className="w-5 h-5 text-[#F4B942] fill-[#F4B942]/10" /> Explore Mindora World
             </h2>
             <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">
-              {games.length} Destined Kingdoms
+              Choose your path
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {games.map((game) => (
-              <div
-                key={game.id}
-                className={`adventure-card border ${game.color} p-6 flex flex-col justify-between relative overflow-hidden`}
-              >
-                {/* Visual illustration box */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Ages 3+ Category Card */}
+            <div
+              onClick={() => navigate("/games/category/3")}
+              className="bg-white border-2 border-[#FFD76A]/35 hover:border-[#F4B942] p-6 rounded-[28px] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+            >
+              <div>
                 <div className="flex items-start justify-between">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FFF9F0] border border-[#FFD76A]/20 flex items-center justify-center text-4xl shadow-sm">
-                    {game.illustration}
+                  <div className="w-14 h-14 rounded-[20px] bg-[#FFF9F0] border border-[#FFD76A]/20 flex items-center justify-center text-4xl shadow-sm group-hover:animate-bounce" style={{ animationDuration: "2s" }}>
+                    👶
                   </div>
                   <span className="px-3 py-1 rounded-full bg-[#FFF9F0] border border-[#FFD76A]/20 text-[#a16207] text-[10px] font-bold uppercase tracking-wider shadow-xs">
-                    {game.badge}
+                    6 Kingdoms
+                  </span>
+                </div>
+                
+                <div className="my-5">
+                  <h3 className="text-xl font-black font-display text-slate-800 group-hover:text-[#a16207] transition-colors">Early Explorers</h3>
+                  <span className="text-[10px] font-extrabold text-[#8BE39B] uppercase tracking-wider block mt-1">Ages 3+</span>
+                  <p className="text-xs text-slate-500 font-semibold mt-2.5 leading-relaxed">
+                    Play weather simulations, solve logic railway blueprint puzzles, and guide cute turtles to master visual algorithms!
+                  </p>
+                </div>
+              </div>
+
+              <button className="btn-adventure-primary text-xs py-2.5 px-4 rounded-xl flex items-center gap-1.5 justify-center w-full transition-all mt-2">
+                Explore World ➔
+              </button>
+            </div>
+
+            {/* Ages 7+ Category Card */}
+            <div
+              onClick={() => navigate("/games/category/7")}
+              className="bg-white border-2 border-[#FFD76A]/35 hover:border-[#F4B942] p-6 rounded-[28px] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+            >
+              <div>
+                <div className="flex items-start justify-between">
+                  <div className="w-14 h-14 rounded-[20px] bg-[#FFF9F0] border border-[#FFD76A]/20 flex items-center justify-center text-4xl shadow-sm group-hover:animate-bounce" style={{ animationDuration: "2s" }}>
+                    🐾
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-[#FFF9F0] border border-[#FFD76A]/20 text-[#a16207] text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                    4 Adventures
+                  </span>
+                </div>
+                
+                <div className="my-5">
+                  <h3 className="text-xl font-black font-display text-slate-800 group-hover:text-[#a16207] transition-colors">Junior Programmers</h3>
+                  <span className="text-[10px] font-extrabold text-[#B59CFF] uppercase tracking-wider block mt-1">Ages 7+</span>
+                  <p className="text-xs text-slate-500 font-semibold mt-2.5 leading-relaxed">
+                    Write recipe functions, command rescue robots, defeat code monsters in debug dungeons, and solve forest quests to master coding logic!
+                  </p>
+                </div>
+              </div>
+
+              <button className="btn-adventure-primary text-xs py-2.5 px-4 rounded-xl flex items-center gap-1.5 justify-center w-full transition-all mt-2">
+                Enter Hub ➔
+              </button>
+            </div>
+
+            {/* Ages 14+ Category Card */}
+            <div
+              onClick={() => navigate("/games/category/14")}
+              className="bg-white border-2 border-[#FFD76A]/35 hover:border-[#F4B942] p-6 rounded-[28px] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+            >
+              <div>
+                <div className="flex items-start justify-between">
+                  <div className="w-14 h-14 rounded-[20px] bg-[#FFF9F0] border border-[#FFD76A]/20 flex items-center justify-center text-4xl shadow-sm group-hover:animate-bounce" style={{ animationDuration: "2s" }}>
+                    🚀
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-[#FFF9F0] border border-[#FFD76A]/20 text-[#a16207] text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                    2 Arenas
                   </span>
                 </div>
 
                 <div className="my-5">
-                  <h3 className="text-lg font-black font-display text-slate-800">{game.title}</h3>
-                  <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">{game.description}</p>
-                </div>
-
-                {/* Card footer CTA */}
-                <div className="border-t border-slate-100 pt-4 flex items-center justify-between gap-4">
-                  <div className="space-y-1 font-mono text-[10px]">
-                    <div className="font-bold text-slate-400 uppercase tracking-wider">{game.stats}</div>
-                    <div className="text-[#FBBF24] font-black">{game.xp}</div>
-                  </div>
-                  <button
-                    onClick={() => setSelectedGame({ id: game.id, title: game.badge, path: game.path })}
-                    className="btn-adventure-primary text-xs py-2 px-5 rounded-xl flex items-center gap-1 transition-all"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-[#3f2203] text-[#3f2203]" /> Launch
-                  </button>
+                  <h3 className="text-xl font-black font-display text-slate-800 group-hover:text-[#a16207] transition-colors">Young Inventors</h3>
+                  <span className="text-[10px] font-extrabold text-[#69B8FF] uppercase tracking-wider block mt-1">Ages 14+</span>
+                  <p className="text-xs text-slate-500 font-semibold mt-2.5 leading-relaxed">
+                    Train convolutional models, run GradCAM heatmaps, tune hyperparameter trees, and race telemetry scores inside the coliseum.
+                  </p>
                 </div>
               </div>
-            ))}
+
+              <button className="btn-adventure-primary text-xs py-2.5 px-4 rounded-xl flex items-center gap-1.5 justify-center w-full transition-all mt-2">
+                Enter Coliseum ➔
+              </button>
+            </div>
           </div>
         </div>
 

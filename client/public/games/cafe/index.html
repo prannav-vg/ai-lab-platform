@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pet Café Builder — Code & Cook!</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app" id="app">
+    
+    <!-- TOP BAR (HUD) -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🐾</span>
+        <span class="brand-name">Pet Café Builder</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Recipe</span>
+          <span id="levelCount">1</span>
+        </div>
+        <div class="stat coins">
+          <span class="stat-icon">🪙</span>
+          <span id="coinCount">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GAME ZONE -->
+    <div class="stage">
+      
+      <!-- RECIPE CARD / EDITOR PANEL (LEFT) -->
+      <div class="recipe-panel">
+        <div class="recipe-card">
+          <div class="recipe-pin">📌</div>
+          <div class="recipe-header">
+            <h2 id="recipeTitle">make_juice()</h2>
+            <p id="recipeSubtitle">Build the function to fill the order</p>
+          </div>
+
+          <div class="code-frame">
+            <div class="code-line def-line" id="defLine">def make_juice():</div>
+            <div class="code-body" id="codeBody">
+              <!-- Draggable ingredient strips drop here -->
+            </div>
+            <div class="code-line return-line" id="returnLine">return cup</div>
+          </div>
+
+          <div class="block-tray">
+            <div class="tray-label">Ingredients Tray (Tap or drag blocks into recipe)</div>
+            <div class="tray-blocks" id="trayBlocks">
+              <!-- Draggable blocks here -->
+            </div>
+          </div>
+
+          <div class="recipe-actions">
+            <button class="btn btn-primary" id="cookBtn">Cook It! 🍳</button>
+            <button class="btn btn-secondary" id="resetBtn">Reset 🔁</button>
+          </div>
+        </div>
+
+        <!-- Hint Box -->
+        <div class="hint-box" id="hintBox" hidden>
+          <span class="hint-icon">💡</span>
+          <p id="hintText">Hint details go here.</p>
+        </div>
+      </div>
+
+      <!-- KITCHEN SCENE PANEL (RIGHT) -->
+      <div class="kitchen-panel">
+        <div class="kitchen-bg">
+          
+          <div class="order-ticket">
+            <div class="ticket-label">Order Ticket</div>
+            <div class="ticket-item" id="orderItem">Juice</div>
+          </div>
+
+          <div class="customer-area">
+            <div class="customer">
+              <div class="speech-bubble" id="speechBubble">Hi! Can I get a juice? 🥤</div>
+              <div class="customer-sprite" id="customerSprite">🐰</div>
+            </div>
+          </div>
+
+          <div class="counter">
+            <div class="result-zone">
+              <div class="cup" id="cupSprite">🥤</div>
+            </div>
+          </div>
+
+          <!-- Cafe Progress/Shop Milestones -->
+          <div class="cafe-progress">
+            <div class="progress-label">Cafe Decor Upgrades</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="cafeProgressFill"></div>
+            </div>
+            <div class="progress-sub" id="cafeProgressText">0 / 50 coins to next upgrade</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TOAST FEEDBACK MODAL -->
+  <div class="toast" id="toast" hidden>
+    <div class="toast-content">
+      <div class="toast-emoji" id="toastEmoji">🎉</div>
+      <h3 id="toastTitle">Order Perfect!</h3>
+      <p id="toastMessage">Bunny loved the Juice! You earned 10 coins.</p>
+      <button class="btn btn-primary" id="toastNext" style="width: 100%;">Next Order ➡️</button>
+    </div>
+  </div>
+
+  <!-- SHOP DECORATION MODAL -->
+  <div class="modal" id="shopModal" hidden>
+    <div class="modal-content">
+      <div class="toast-emoji">🛍️</div>
+      <h2>Upgrade Unlocked!</h2>
+      <p id="shopMessage">Time to decorate the cafe!</p>
+      <div class="shop-items" id="shopItems">
+        <!-- New items listed here -->
+      </div>
+      <button class="btn btn-secondary" id="shopClose" style="width: 100%;">Sweet! 🐾</button>
+    </div>
+  </div>
+
+  <!-- TUTORIAL OVERLAY -->
+  <div class="toast" id="tutorial-overlay" style="display: none;">
+    <div class="toast-content" style="max-width: 420px;">
+      <div class="toast-emoji">👩‍🍳</div>
+      <h3 style="font-size: 22px;">Welcome to your Café!</h3>
+      <p style="font-size: 13.5px; margin-bottom: 16px;">Customers will order treats — your job is to write the <strong>recipe function</strong> that makes it!</p>
+      <ul style="text-align: left; font-size: 13px; color: var(--espresso-soft); margin-bottom: 24px; list-style-type: none; display: flex; flex-direction: column; gap: 8px;">
+        <li>👆 <strong>Hover/Tap</strong> a line of code to see what it does.</li>
+        <li>✏️ <strong>Fill in parameters</strong> with the ordered ingredients.</li>
+        <li>🍳 Hit <strong>"Cook It!"</strong> — get coins and shop decors!</li>
+      </ul>
+      <button class="btn btn-primary" id="tutorial-close" style="width: 100%;">Let's Cook! 🚀</button>
+    </div>
+  </div>
+
+  <script src="levels.js"></script>
+  <script src="editor.js"></script>
+  <script src="game.js"></script>
+  
+  <script>
+    // Tiny inline controller to display and close the tutorial popup on startup
+    const overlay = document.getElementById("tutorial-overlay");
+    const closeBtn = document.getElementById("tutorial-close");
+    
+    closeBtn.addEventListener("click", () => {
+      overlay.style.display = "none";
+      localStorage.setItem("cafe_tutorial_seen", "true");
+    });
+    
+    // Show tutorial on first load
+    if (!localStorage.getItem("cafe_tutorial_seen")) {
+      overlay.style.display = "flex";
+    }
+  </script>
+</body>
+</html>

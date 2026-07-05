@@ -26,6 +26,11 @@ import BeeFlowerPath from "./games/bee/BeeFlowerPath";
 import ClassifierGame from "./games/classifier/ClassifierGame";
 import { KaggleArena } from "./games/kaggle/KaggleArena";
 import Profile from "./pages/Profile";
+import CategoryGames from "./pages/CategoryGames";
+import CafeGame from "./games/cafe/CafeGame";
+import BotRescueGame from "./games/bot-rescue/BotRescueGame";
+import DebugDungeonGame from "./games/debug-dungeon/DebugDungeonGame";
+import HoppersGame from "./games/hoppers/HoppersGame";
 
 function App() {
   return (
@@ -42,7 +47,12 @@ function App() {
             }
           >
             <Route path="/dashboard" element={<GameHub />} />
+            <Route path="/games/category/:age" element={<CategoryGames />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/games/cafe" element={<CafeGame />} />
+            <Route path="/games/bot-rescue" element={<BotRescueGame />} />
+            <Route path="/games/debug-dungeon" element={<DebugDungeonGame />} />
+            <Route path="/games/hoppers" element={<HoppersGame />} />
             <Route path="/games/weather" element={<WeatherApp />} />
             <Route path="/games/train" element={<TrainBuilder />} />
             <Route path="/games/turtle" element={<TurtlePath />} />
