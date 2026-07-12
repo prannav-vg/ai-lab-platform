@@ -370,7 +370,7 @@ async def root():
 @app.post("/api/v1/auth/register", response_model=TokenResponse)
 async def register(data: UserRegister):
     with get_db() as db:
-        if db.execute("SELECT id FROM users WHERE email=?", (data.email,)).fetchone():
+        if db.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE", (data.email,)).fetchone():
             raise HTTPException(status_code=400, detail="Email already registered")
         uid = str(uuid.uuid4())
         db.execute("INSERT INTO users (id,email,password_hash,full_name,role,school_id) VALUES (?,?,?,?,?,?)",
@@ -380,7 +380,11 @@ async def register(data: UserRegister):
 @app.post("/api/v1/auth/login", response_model=TokenResponse)
 async def login(creds: UserLogin):
     with get_db() as db:
-        user = db.execute("SELECT * FROM users WHERE email=?", (creds.email,)).fetchone()
+        # Support case-insensitive lookup by both email and full name to accommodate user name login
+        user = db.execute(
+            "SELECT * FROM users WHERE email = ? COLLATE NOCASE OR full_name = ? COLLATE NOCASE",
+            (creds.email, creds.email)
+        ).fetchone()
     if not user:
         raise HTTPException(status_code=401, detail="Invalid email or password")
     if not verify_password(creds.password, user["password_hash"]):
